@@ -20,3 +20,26 @@ export function fetchProductCatalog(): Promise<Product[]> {
         }, 1000);
     });
 }
+
+interface Review {
+    productId: number;
+    rating: number;
+    comment: string;
+}
+
+export function fetchProductReviews(productId: number): Promise<Review[]> {
+    console.log(`Fetching reviews for product ${productId}...`);
+
+    return new Promise ((resolve, reject) => {
+        setTimeout(() => {
+            if (Math.random() < 0.8) {
+                resolve([
+                    { productId, rating: 5, comment: "Works as expected!"},
+                    { productId, rating: 4, comment: "Good value for the price"}
+                ]);
+            } else {
+                reject(new Error(`Failed to fetch reviews for product ID ${productId}`));
+            }
+        }, 1500);
+    });
+}
