@@ -1,6 +1,6 @@
 // console.log("Lab 2 is running");
 
-import { fetchProductCatalog, fetchProductReviews } from "./apiSimulator";
+import { fetchProductCatalog, fetchProductReviews, fetchSalesReport } from "./apiSimulator";
 
 fetchProductCatalog()
 .then((products) => {
@@ -16,4 +16,12 @@ fetchProductReviews(1)
 })
 .catch((error: Error) => {
     console.error("Review error:", error.message);
+});
+
+fetchSalesReport()
+.then((report) => {
+    console.log("Sales report:", report);
+})
+.catch((error: Error) => {
+    console.error("Sales report error:", error.message);
 });

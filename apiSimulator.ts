@@ -43,3 +43,27 @@ export function fetchProductReviews(productId: number): Promise<Review[]> {
         }, 1500);
     });
 }
+
+interface SalesReport {
+    totalSales: number;
+    unitsSold: number;
+    averagePrice: number;
+}
+
+export function fetchSalesReport(): Promise<SalesReport> {
+    console.log("Fetching sales report...");
+
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (Math.random() < 0.8) {
+                resolve({
+                    totalSales: 1400,
+                    unitsSold: 2,
+                    averagePrice: 700
+                });
+            } else {
+                reject(new Error("Failed to fetch sales report"));
+            }
+        }, 1000);
+    });
+}
