@@ -1,3 +1,17 @@
+class NetworkError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "NetworkError";
+    }
+}
+
+class DataError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "DataError";
+    }
+}
+
 interface Product {
     id: number;
     name: string;
@@ -15,7 +29,7 @@ export function fetchProductCatalog(): Promise<Product[]> {
                     {id: 2, name: "Headphones", price: 200 }
                 ]);
             } else {
-                reject (new Error("Failed to fetch product catalog"));
+                reject (new NetworkError("Failed to fetch product catalog"));
             }
         }, 1000);
     });
@@ -38,7 +52,7 @@ export function fetchProductReviews(productId: number): Promise<Review[]> {
                     { productId, rating: 4, comment: "Good value for the price"}
                 ]);
             } else {
-                reject(new Error(`Failed to fetch reviews for product ID ${productId}`));
+                reject(new NetworkError(`Failed to fetch reviews for product ID ${productId}`));
             }
         }, 1500);
     });
@@ -56,13 +70,26 @@ export function fetchSalesReport(): Promise<SalesReport> {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                resolve({
+                const report: Partial<SalesReport> = {
                     totalSales: 1400,
                     unitsSold: 2,
                     averagePrice: 700
-                });
+                };
+                const { totalSales, unitsSold, averagePrice } = report;
+
+                if (totalSales === undefined || unitsSold === undefined || averagePrice === undefined) {
+                    reject(new DataError( "Sales report is missing a required field"));
+                    return;
+                }
+
+                resolve ({ totalSales, unitsSold, averagePrice});
+                // resolve({
+                //     totalSales: 1400,
+                //     unitsSold: 2,
+                //     averagePrice: 700
+                // });
             } else {
-                reject(new Error("Failed to fetch sales report"));
+                reject(new NetworkError("Failed to fetch sales report"));
             }
         }, 1000);
     });

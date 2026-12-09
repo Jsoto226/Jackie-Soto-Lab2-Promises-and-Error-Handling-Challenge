@@ -27,13 +27,17 @@ fetchProductCatalog()
         console.log("Sales report:", report);
     })
     .catch((error: Error) => {
-        console.error("Sales report error:", error.message);
+        // console.error("Sales report error:", error.message);
+        console.error("Sales report error:", error.name, "-", error.message);
     });
 })
 
-.catch((error: Error) => {
-    console.error("Catalog error:", error.message);
-});
+    .catch((error: Error) => {
+        console.error("Catalog error:", error.name, "-", error.message);
+    })
+    .finally(() => {
+        console.log("Dashboard requests finished.");
+    });
 
 // fetchProductReviews(1)
 // .then((reviews) => {
